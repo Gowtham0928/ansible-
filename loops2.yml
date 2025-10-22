@@ -1,0 +1,13 @@
+- name: this is hit
+  hosts: centos
+  become: yes
+  tasks:
+  - name: installing new packages
+    yum: 
+     name: "{{item}}"
+     state: present
+     update_cache: yes
+    with_items:
+     - java
+     - git
+    when: ansible_os_family== "RedHat"

@@ -1,0 +1,23 @@
+- name: this is new
+  hosts: all
+  become: yes
+  vars: 
+    courseName: devops
+    batchNumber: secondBatch
+  tasks:
+   - name: new batch 
+     apt: 
+      name: apache2
+      state: present
+      update_cache: yes
+   - name: copy a file
+     template: 
+      src: index.html
+      dest: /var/www/html/index.html 
+    #  copy: 
+    #   src: index.html
+    #   dest: /var/www/html/index.html 
+      
+
+ 
+   

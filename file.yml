@@ -1,0 +1,14 @@
+- name: this webserver
+  hosts: ubuntu
+  become: yes
+  tasks:
+   - name: download
+     file: 
+      path: /tmp/index.html
+      mode: 0777
+      state: touch
+
+
+
+
+      

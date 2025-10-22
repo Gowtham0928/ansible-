@@ -1,0 +1,9 @@
+- name: webserver
+  hosts: centos
+  become: yes
+  tasks:
+   - name: create file
+     file:
+      path: temp/index.html
+      mode: 0777
+      state: touch                      

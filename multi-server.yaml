@@ -1,0 +1,24 @@
+## name of the playbook 
+
+- name: install webserver
+  hosts: all
+  become: yes
+  tasks:
+  - name: install some server
+    apt:
+      name: apache2
+      state: present
+      update_cache: yes  
+    when: ansible_os_family == "Debian"
+  - name: installing webswerver on centos
+    yum: 
+      name: httpd
+      state: present
+      update_cache: yes
+    when: ansible_os_family == "RedHat"
+  - name: service enabled
+    service: 
+      name: httpd
+      state: started
+      enabled: yes
+    when: ansible_os_family == "RedHat"
